@@ -34,6 +34,7 @@ Si nunca tocaste el TP, leé en orden. Si venís a buscar algo puntual, andá di
 
 | | |
 |---|---|
+| [Levantar la red en CORE](13-Levantar-la-red-en-CORE) | el procedimiento, y qué guarda y qué no el `.imn` |
 | [Los errores que cometimos](11-Errores-y-diagnostico) | cinco fallas reales y cómo las encontramos |
 | [Preguntas de coloquio](12-Preguntas-de-coloquio) | lo que pueden preguntar, con la respuesta corta |
 

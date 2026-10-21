@@ -15,5 +15,6 @@
 - [g) Fragmentación](10-Fragmentacion)
 
 **Cierre**
+- [Levantar la red en CORE](13-Levantar-la-red-en-CORE)
 - [Errores y diagnóstico](11-Errores-y-diagnostico)
 - [Preguntas de coloquio](12-Preguntas-de-coloquio)
