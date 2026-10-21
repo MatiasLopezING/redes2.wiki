@@ -185,3 +185,21 @@ Mirando los cinco casos juntos, siempre fue lo mismo:
    `From <el router>`. Esa palabra cambiaba todo el diagnóstico.
 5. **Probar por tramos.** Gateway primero, después el siguiente salto, después el destino.
    El primero que falla es donde está el problema.
+
+---
+
+## Tabla rápida: si algo no anda
+
+Para tener a mano mientras configurás, sin leer toda la página:
+
+| Síntoma | Qué correr |
+|---|---|
+| El ping no pasa de un router | `sysctl -w net.ipv4.ip_forward=1` |
+| Pasa en un sentido y no en el otro | `sysctl -w net.ipv4.conf.all.rp_filter=0` |
+| IPv6 no atraviesa un router | `sysctl -w net.ipv6.conf.all.forwarding=1` |
+| IPv6 sigue sin pasar | `ip6tables -P FORWARD ACCEPT` |
+| Aparecen rutas raras `proto zebra` | `killall zebra ospfd` + `ip route flush proto zebra` |
+| Ping a una IP inexistente da **Time Exceeded** | **hay un bucle de ruteo** — revisá las defaults |
+| IPv4 anda pero IPv6 no, en el mismo cable | falta la **link-local `fe80::`** → caso 4 |
+| El NDP sale pero no llega al otro lado | el **bridge filtra el multicast** → caso 5 |
+| `ttl=64` y `time=0.02 ms` | **te estás pingeando a vos mismo** → caso 3 |
