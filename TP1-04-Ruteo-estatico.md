@@ -123,7 +123,7 @@ default        via 16.0.6.34   ← resto, por spine1
 
 ## Sumarización: las rutas /29
 
-Esto salió de un error (está contado en [Errores y diagnóstico](11-Errores-y-diagnostico))
+Esto salió de un error (está contado en [Errores y diagnóstico](TP1-11-Errores-y-diagnostico))
 y terminó siendo una de las cosas mejores del TP.
 
 Los spines necesitaban saber llegar no solo a las LAN, sino también a las **redes de

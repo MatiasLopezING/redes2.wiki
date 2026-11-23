@@ -89,7 +89,7 @@ para funcionar.
 **Sin link-local, IPv6 no anda.** Lo sufrimos: nuestro script borraba la `fe80::` sin
 querer, y el resultado era que **IPv4 funcionaba perfecto e IPv6 estaba completamente
 muerto sobre el mismo cable**. Está contado en
-[Errores y diagnóstico](11-Errores-y-diagnostico).
+[Errores y diagnóstico](TP1-11-Errores-y-diagnostico).
 
 ## ARP vs NDP, lado a lado
 

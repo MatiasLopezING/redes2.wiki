@@ -62,7 +62,7 @@ verdad. Nos pasó varias veces de pingear nuestra propia interfaz y no entender 
 ## Cómo funciona traceroute
 
 Usa el TTL como herramienta, no como seguro. Está explicado en detalle en
-[Traceroute por dentro](07-Traceroute-por-dentro).
+[Traceroute por dentro](TP1-07-Traceroute-por-dentro).
 
 El resultado de n11 a n33:
 

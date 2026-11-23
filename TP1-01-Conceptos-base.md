@@ -16,7 +16,7 @@ Trabajamos con tres niveles, y cada uno tiene su propio "nombre" para las máqui
 La idea clave, y la que más cuesta: **la dirección IP identifica al destino final, la MAC
 identifica solo al próximo equipo del camino.** Cuando mandamos un paquete de un extremo al
 otro de la topología, la IP destino nunca cambia, pero la MAC destino se reescribe en cada
-salto. Esto lo vemos en vivo en [ARP e ICMP](06-ARP-e-ICMP).
+salto. Esto lo vemos en vivo en [ARP e ICMP](TP1-06-ARP-e-ICMP).
 
 ## Hub, switch y router
 
@@ -69,7 +69,7 @@ siempre la misma (sube y baja, nunca más), y porque si se cae un spine la red s
 funcionando por el otro. Es lo que se usa hoy en los datacenters.
 
 La contra, y acá está lo que nos complicó: **la redundancia habilita bucles de ruteo** si
-no configuramos con cuidado. Lo resolvemos en [Ruteo estático](04-Ruteo-estatico).
+no configuramos con cuidado. Lo resolvemos en [Ruteo estático](TP1-04-Ruteo-estatico).
 
 ## El inventario de nuestra topología
 

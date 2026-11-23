@@ -7,7 +7,7 @@ la entendés, el link te lleva a la explicación larga.
 
 **¿Por qué asignaron de mayor a menor?**
 Para que cada bloque quede alineado a su propio tamaño y no queden huecos donde ya no entra
-un bloque grande. → [VLSM](02-Direccionamiento-VLSM)
+un bloque grande. → [VLSM](TP1-02-Direccionamiento-VLSM)
 
 **¿Por qué `/30` en los enlaces punto a punto?**
 Porque solo hacen falta 2 direcciones útiles, y `/30` da exactamente eso: 4 direcciones
@@ -27,7 +27,7 @@ no terminan un enlace de capa 3. Cuelgan directo de los spines. Por eso son 16 e
 **¿Por qué los spines no tienen ruta por defecto?**
 Para que sea **imposible** un bucle. Las defaults van siempre hacia arriba; si el spine
 tuviera una, la mandaría hacia abajo y el paquete rebotaría. Sin default, el tráfico
-desconocido muere limpio en el spine. → [Ruteo estático](04-Ruteo-estatico)
+desconocido muere limpio en el spine. → [Ruteo estático](TP1-04-Ruteo-estatico)
 
 **¿Y cómo lo demuestran?**
 Con `ping 1.2.3.4`: devuelve **Net Unreachable desde `16.0.6.34`** (spine1), no Time
@@ -49,7 +49,7 @@ Net5 ↔ Net6, y va por leaf1.
 
 **Cuando n11 pingea a n33, ¿de quién pide la MAC?**
 De **n1, su gateway** — no de n33. n33 está en otra subred, así que n11 nunca va a saber su
-MAC ni la necesita. → [ARP e ICMP](06-ARP-e-ICMP)
+MAC ni la necesita. → [ARP e ICMP](TP1-06-ARP-e-ICMP)
 
 **¿Cuántos mensajes ARP hay?**
 **Cuatro** en el segmento de n11: n11 pregunta, n1 responde, y después n1 pregunta por n11
@@ -70,7 +70,7 @@ Porque el segmento cuelga de un **hub**, que repite todo a todos. Con un switch 
 
 **¿Cómo descubre el camino?**
 Manda sondas con **TTL creciente**. Cada router que agota el TTL devuelve un **ICMP Time
-Exceeded** revelando su dirección. → [Traceroute](07-Traceroute-por-dentro)
+Exceeded** revelando su dirección. → [Traceroute](TP1-07-Traceroute-por-dentro)
 
 **¿Por qué UDP a puerto 33434?**
 Porque es un puerto donde seguro no hay nadie escuchando. Así, cuando la sonda por fin
@@ -90,7 +90,7 @@ llegaría de vuelta.
 **¿Por qué `/64` si Net6 tiene 10 hosts?**
 Porque en IPv6 el `/64` es la unidad de subred: los últimos 64 bits son el Interface ID y no
 se subnetean. SLAAC lo necesita así para generar la dirección desde la MAC.
-→ [IPv6 y túnel](03-IPv6-y-tunel)
+→ [IPv6 y túnel](TP1-03-IPv6-y-tunel)
 
 **¿Por qué un túnel y no doble pila?**
 Con doble pila había que configurar IPv6 en los 2 spines **y** en los leafs del camino. Con
@@ -109,7 +109,7 @@ es un solo salto IPv6.
 
 **¿Qué reemplaza a ARP en IPv6?**
 **NDP**, dentro de ICMPv6: Neighbor Solicitation (**135**) y Neighbor Advertisement (**136**).
-Usa multicast solicited-node en vez de broadcast. → [ICMPv6 y NDP](08-ICMPv6-y-NDP)
+Usa multicast solicited-node en vez de broadcast. → [ICMPv6 y NDP](TP1-08-ICMPv6-y-NDP)
 
 **¿Por qué NDP usa Hop Limit 255?**
 Porque el Hop Limit solo puede bajar. Si llega con 255, es imposible que haya cruzado un
@@ -123,7 +123,7 @@ Porque el bridge que emula el switch en CORE filtra el multicast de NDP. Lo comp
 
 **¿Qué campos reescribe?**
 IP de origen, puerto de origen (o `id` ICMP), y **los dos checksums**: el de IP y el de
-TCP/UDP. → [NAT](09-NAT)
+TCP/UDP. → [NAT](TP1-09-NAT)
 
 **¿Por qué cambia el checksum de TCP si NAT es de capa 3?**
 Porque TCP y UDP calculan su checksum sobre un **pseudo-header** que incluye las direcciones
@@ -149,7 +149,7 @@ No. Hay direcciones de sobra y cada equipo puede tener la suya.
 **¿Por qué el offset va en unidades de 8 bytes?**
 Porque el campo tiene 13 bits (`2^13 = 8192`) y un datagrama puede tener 65.535 bytes.
 `8192 × 8 = 65.536`. Por eso cada fragmento, salvo el último, es múltiplo de 8.
-→ [Fragmentación](10-Fragmentacion)
+→ [Fragmentación](TP1-10-Fragmentacion)
 
 **¿Cuántos fragmentos dio y por qué?**
 Tres. Con MTU 600: `600 − 20 = 580`, redondeado a múltiplo de 8 da 576 bytes por fragmento.
@@ -171,7 +171,7 @@ diferencia, demostrada.
 
 **¿Cuántos dominios de broadcast hay?**
 Uno por cada LAN colgada de switch o hub, más uno por cada enlace entre routers. Los hubs y
-switches **no** cortan broadcast; solo el router. → [Conceptos base](01-Conceptos-base)
+switches **no** cortan broadcast; solo el router. → [Conceptos base](TP1-01-Conceptos-base)
 
 **¿Por qué spine-leaf?**
 Distancia constante entre cualquier par de puntos, y redundancia: si cae un spine, la red
