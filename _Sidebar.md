@@ -21,3 +21,4 @@
 - [La sesión TCP](TP2-03-TCP-la-sesion)
 - [Flujo y congestión](TP2-04-Flujo-y-congestion)
 - [Sockets y netcat](TP2-05-Sockets-y-netcat)
+- [Pruebas TCP medidas](TP2-06-Pruebas-TCP-medidas)

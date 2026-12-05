@@ -58,6 +58,7 @@ Topología spine-leaf en CORE, bloque IPv4 `16.0.0.0/16` y bloque IPv6 `1600::/3
 | [La sesión TCP](TP2-03-TCP-la-sesion) | las 4 reglas de SEQ/ACK, handshake, cierre en 3 o 4, estados |
 | [Flujo y congestión](TP2-04-Flujo-y-congestion) | `rwnd` vs `cwnd`, ZeroWindow, Slow Start, cómo leer el gráfico |
 | [Sockets y netcat](TP2-05-Sockets-y-netcat) | la API, nuestros programas, por qué interoperan |
+| [**Pruebas TCP medidas**](TP2-06-Pruebas-TCP-medidas) | el laboratorio: qué dieron los números sobre la topología y qué nos sorprendió |
 
 ---
 

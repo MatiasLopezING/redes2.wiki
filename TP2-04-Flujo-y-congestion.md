@@ -68,21 +68,31 @@ datos. Se evita con la **solución de Clark** (el receptor no anuncia ventana
 nueva hasta tener libre un MSS o media ventana) y el **algoritmo de Nagle**
 (el emisor acumula y manda de a un MSS).
 
-### 🔬 Lo que medimos en el TP
+### 🔬 Lo que medimos en la topología
 
-| | |
+Receptor con `SO_RCVBUF = 2048` y demora entre lecturas, transfiriendo 200 000 B:
+
+| | Valor observado |
 |---|---|
-| Ventana del receptor | **4096 B** (el kernel redondea el `SO_RCVBUF=2048`) |
-| Ritmo que impuso | **10,0 KB/s** — exactamente lo que consume la app |
-| La app emisora colocó | **~2,1 MB instantáneos** |
-| Después `sendall()` se bloqueó | **61,8 s** |
+| Ventana máxima que anunció el receptor | **≈ 1460 B** |
+| Duración de la transferencia | **27 s** |
+| Caudal efectivo | **≈ 7,4 KB/s** |
+| Segmentos `ZeroWindow` / `Window Update` | **275 de 1390 (19,8 %)** |
+
+**Por qué la ventana no llega a 2048:** el núcleo **reserva parte del buffer
+para estructuras internas** y anuncia solo el resto. Pedir `SO_RCVBUF = 2048`
+no significa anunciar 2048.
 
 > **El hallazgo:** el control de flujo frena al **TCP** del emisor, no
 > inmediatamente a la aplicación. Mientras haya lugar en el buffer de envío del
 > socket (`SO_SNDBUF`, del orden de los MB), `sendall()` **retorna enseguida**
-> y los bytes quedan encolados en el kernel saliendo a cuentagotas.
-> Con un archivo chico el programa "termina" en medio segundo y parece que no
-> pasó nada — **pero el ZeroWindow está en la captura igual**.
+> y los bytes quedan encolados en el núcleo saliendo a cuentagotas.
+> Con un archivo chico el programa "termina" al instante y parece que no pasó
+> nada — **pero el ZeroWindow está en la captura igual**.
+> Consecuencia práctica: **la duración hay que medirla sobre la captura**, no
+> con `time` sobre el emisor.
+
+Detalle completo en [Pruebas TCP medidas](TP2-06-Pruebas-TCP-medidas).
 
 ---
 
@@ -127,16 +137,28 @@ empieza a sumar de a 1.
 
 ### 🔬 Lo que vimos con pérdida en el enlace
 
-Con **5 % de pérdida** (`tc qdisc add dev ethX root netem loss 5%`), con el
-receptor leyendo a toda velocidad:
+Transfiriendo los mismos 200 000 B con `tc qdisc add dev eth0 root netem loss N%`:
 
-- Aparecen `[TCP Retransmission]`, `[TCP Fast Retransmission]`,
-  `[TCP Dup ACK]` y `[TCP Out-Of-Order]`.
-- La ventana del receptor **nunca se achica**: el que limita es `cwnd`.
-- **El archivo llega íntegro igual.** La pérdida se paga en **tiempo**, no en datos.
+| Pérdida | Duración | Paquetes anómalos | Recuperación |
+|---|---|---|---|
+| **0 %** | 4 ms | — | — |
+| **5 %** | 4 ms | 3,6 % | solo **Fast Retransmit** |
+| **20 %** | **≈ 1 s** | **30,3 %** | Fast Retransmit **y timeouts** |
 
-Es el contraste exacto con UDP, donde la misma pérdida deja el archivo corrupto
-y nadie avisa (ver [UDP](TP2-02-UDP)).
+> **Lo contraintuitivo: con 5 % de pérdida no se nota nada.** Con un RTT de
+> 0,17 ms, los 3 ACK duplicados llegan en menos de un milisegundo y el
+> **Fast Retransmit** repara todo antes de que ningún temporizador se acerque a
+> vencer. El costo se paga en **segmentos de más** (151 en lugar de 139), no en
+> tiempo.
+>
+> El salto cualitativo aparece al **20 %**, cuando se pierden segmentos
+> consecutivos y **vencen RTO**. Como el RTO mínimo de Linux es de **200 ms**,
+> cada timeout cuesta 200 ms: la transferencia pasa de 4 ms a ≈ 1 s, unas
+> **250 veces más lenta**.
+
+En los tres casos **el archivo llegó con el mismo hash SHA-256**. Es el
+contraste exacto con UDP, donde la misma pérdida deja el archivo corrupto y
+nadie avisa (ver [UDP](TP2-02-UDP)).
 
 ### Filtros útiles de Wireshark
 
