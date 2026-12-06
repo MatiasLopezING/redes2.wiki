@@ -129,10 +129,21 @@ absorber segmentos retrasados y garantizar que el último ACK llegue: si se
 perdiera, el otro retransmite su FIN y este extremo todavía está ahí para
 contestarlo.
 
+En Linux el `2×MSL` vale **60 s** y está **fijo en el kernel** (`TCP_TIMEWAIT_LEN`):
+no hay sysctl que lo cambie. Ojo con la trampa clásica —
+`net.ipv4.tcp_fin_timeout` **no es** el 2MSL, es el timeout de `FIN_WAIT_2`.
+La única forma de medirlo sobre la plataforma es cronometrarlo:
+
 ```bash
-cat /proc/sys/net/ipv4/tcp_fin_timeout     # el FIN_WAIT_2 timeout en Linux
-ss -tan | grep -E 'TIME-WAIT|FIN-WAIT|SYN-SENT'
+ss -tan | grep -E 'TIME-WAIT|FIN-WAIT|SYN-SENT'    # ver los estados
+
+t0=$(date +%s)                                      # medir el 2MSL
+while ss -tan | grep -q TIME-WAIT; do sleep 1; done
+echo "TIME_WAIT duro $(( $(date +%s) - t0 )) segundos"
 ```
+
+> El cronómetro hay que arrancarlo **apenas se cierra la conexión**. Si se
+> lanza tarde, mide sólo lo que le queda al socket y da un valor menor.
 
 ## Variantes de cierre
 
