@@ -165,8 +165,10 @@ de Linux**. La transferencia pasa de **4 ms a ≈ 1 s**: unas **250 veces más l
 
 ### Y el contraste con UDP
 
-Con la misma pérdida, UDP entrega el archivo **incompleto y sin avisar**
-(ver [UDP](TP2-02-UDP)). TCP tardó 250 veces más pero entregó **el archivo exacto**.
+Con pérdida en el enlace, UDP entrega el archivo **incompleto y sin avisar**:
+102 400 bytes enviados, 76 800 recibidos, hash distinto
+(ver [UDP · lo que se midió](TP2-02-UDP#lo-que-se-midió-en-la-topología)).
+TCP tardó 250 veces más pero entregó **el archivo exacto**.
 Eso es, en una sola prueba, para qué sirve la capa de transporte confiable.
 
 ---

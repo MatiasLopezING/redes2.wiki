@@ -89,6 +89,77 @@ Esto es exactamente lo contrario de lo que pasa en TCP con la misma pérdida
 > reimplementar a mano numeración, ACK y retransmisión — es decir, reinventar
 > TCP en la aplicación. Que es, literalmente, lo que hace QUIC.
 
+## Lo que se midió en la topología
+
+Transferencias de n34 a n33 al puerto 8000 con `udp_send.py` / `udp_recv.py`.
+
+### El datagrama, campo por campo
+
+Un datagrama con **24 bytes de datos**, abierto en Wireshark:
+
+| Capa | Campo | Valor |
+|---|---|---|
+| Ethernet | frame on wire | 66 bytes |
+| IPv4 | Total Length | 52 |
+| IPv4 | Protocol | **17** (UDP) |
+| UDP | Source / Destination Port | 55105 → 8000 |
+| UDP | **Length** | **32** |
+| UDP | Checksum | `0x2c8c` |
+| — | Data | 24 bytes |
+
+La cuenta cierra sola, y saber rehacerla **es** entender la encapsulación:
+
+```
+24 (datos)  +  8 (cabecera UDP)  =  32    ← campo Length de UDP
+32          + 20 (cabecera IP)   =  52    ← Total Length de IP
+52          + 14 (Ethernet)      =  66    ← frame on wire
+```
+
+> El `Length` de UDP cuenta **la cabecera más los datos**, no sólo los datos.
+> Es el error clásico en el parcial.
+
+El datagrama de fin de archivo aparece como `Len=0` y mide **42 bytes**
+de frame: 14 + 20 + 8, sin un solo byte de datos.
+
+### Enviar a un puerto sin servidor
+
+38 bytes a un puerto donde nadie escucha:
+
+```
+1   16.0.0.10  → 16.0.5.130   UDP    Len=38
+2   16.0.5.130 → 16.0.0.10    ICMP   Destination unreachable (Port unreachable)
+3   16.0.0.10  → 16.0.5.130   UDP    Len=0      ← la marca de EOF
+4   16.0.5.130 → 16.0.0.10    ICMP   Destination unreachable (Port unreachable)
+```
+
+`Type: 3` / `Code: 3`, y **un ICMP por cada datagrama**: como UDP no tiene
+estado, cada uno se descarta por su cuenta. El ICMP devuelve adentro la
+cabecera IP y la UDP del datagrama original, que es como el emisor sabría
+cuál se perdió.
+
+Lo importante: el emisor imprimió `enviados 38 bytes` **sin error ninguno**.
+`sendto()` no falla.
+
+### Pérdida en el enlace
+
+`tc qdisc add dev eth0 root netem loss 30%` en n34, archivo de 102 400 bytes
+(100 datagramas de 1024):
+
+| | |
+|---|---|
+| Enviados | 102 400 bytes — el emisor no reporta nada raro |
+| Recibidos | **76 800 bytes** = 75 de los 100 datagramas |
+| SHA-256 | **distinto** |
+
+El archivo llegó **mutilado y sin aviso**. El contraste con TCP al 20 % de
+pérdida es total: ahí el hash coincide
+(ver [Pruebas TCP medidas](TP2-06-Pruebas-TCP-medidas)).
+
+> **La fragilidad del diseño:** en esta corrida el datagrama de EOF sobrevivió.
+> Si se hubiera perdido, el receptor se quedaba en `recvfrom()` **para siempre**.
+> Una marca de fin sin ACK ni timeout no es confiable — otra cosa más que TCP
+> da hecha.
+
 ## Cuándo conviene UDP igual
 
 - **DNS** — una pregunta, una respuesta; retransmitir es más barato que un handshake.
