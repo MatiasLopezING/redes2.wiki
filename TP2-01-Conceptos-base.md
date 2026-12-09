@@ -108,9 +108,9 @@ segmento tiene checksums distintos según la versión de IP.
 | Llega TCP a un **puerto sin proceso** | TCP responde con un segmento **`RST, ACK`** |
 | Llega UDP a un **puerto sin proceso** | **ICMP tipo 3 código 3** (*Port Unreachable*) |
 
-Esa última fila es la clave del punto 26.c: **UDP no tiene forma de avisar por
+Esa última fila es la clave del [26.c](TP2-05-26c-Sin-servidor-estados-y-perdida): **UDP no tiene forma de avisar por
 sí mismo**, así que el aviso lo da ICMP, un protocolo de otra capa.
 
 ---
 
-[← Volver al inicio](Home) · [Siguiente: UDP →](TP2-02-UDP)
+[← Volver al inicio](Home) · [Siguiente: sockets y netcat →](TP2-02-Sockets-y-netcat)

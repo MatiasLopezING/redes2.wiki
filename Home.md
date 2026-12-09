@@ -49,16 +49,44 @@ Topología spine-leaf en CORE, bloque IPv4 `16.0.0.0/16` y bloque IPv6 `1600::/3
 
 ## TP2 · Capa de Transporte
 
-**Misma topología que el TP1.** Los entregables son los puntos 26 (UDP) y 27 (TCP).
+**Misma topología que el TP1.** Los entregables son los puntos **26 (UDP)** y
+**27 (TCP)**. Una página por inciso, con el enunciado arriba.
+
+**Fundamentos**
 
 | | |
 |---|---|
-| [UDP vs TCP](TP2-01-UDP-vs-TCP) | qué hace la capa, multiplexación, los cuatro checksums |
-| [UDP](TP2-02-UDP) | sin conexión, el fin de archivo inventado, Port Unreachable |
-| [La sesión TCP](TP2-03-TCP-la-sesion) | las 4 reglas de SEQ/ACK, handshake, cierre en 3 o 4, estados |
-| [Flujo y congestión](TP2-04-Flujo-y-congestion) | `rwnd` vs `cwnd`, ZeroWindow, Slow Start, cómo leer el gráfico |
-| [Sockets y netcat](TP2-05-Sockets-y-netcat) | la API, nuestros programas, por qué interoperan |
-| [**Pruebas TCP medidas**](TP2-06-Pruebas-TCP-medidas) | el laboratorio: qué dieron los números sobre la topología y qué nos sorprendió |
+| [Conceptos base](TP2-01-Conceptos-base) | qué hace la capa, multiplexación, los cuatro checksums |
+| [Sockets y netcat](TP2-02-Sockets-y-netcat) | la API, nuestros cuatro programas, las herramientas |
+
+**Punto 26 — UDP**
+
+| | |
+|---|---|
+| [26.a) Programas UDP](TP2-03-26a-Programas-UDP) | el fin de archivo que hay que inventar, y cómo defenderlo |
+| [26.b) netcat](TP2-04-26b-netcat-UDP) | interoperan los datos, **no** el fin de archivo |
+| [26.c) Sin servidor, estados y pérdida](TP2-05-26c-Sin-servidor-estados-y-perdida) | ICMP Port Unreachable, `UNCONN`, y 30 % de pérdida |
+| [26.d) El datagrama](TP2-06-26d-Datagrama-UDP) | los 8 bytes, y la cuenta 24 → 32 → 52 → 66 |
+
+**Punto 27 — TCP**
+
+| | |
+|---|---|
+| [27.a) Programas TCP y la sesión](TP2-07-27a-Programas-TCP) | las 4 reglas de SEQ/ACK, handshake, el cierre con números reales |
+| [27.b) netcat](TP2-08-27b-netcat-TCP) | acá sí termina solo: el FIN es parte del protocolo |
+| [27.c) `inetd`](TP2-09-27c-inetd) | super servidor, `nowait` vs `wait`, las trampas de CORE |
+| [27.d) discard y echo](TP2-10-27d-discard-y-echo) | 8 vs 10 segmentos, flags y opciones del encabezado |
+| [27.e) Los estados](TP2-11-27e-Estados-TCP) | SYN_SENT, FIN_WAIT_2, TIME_WAIT y el 2MSL medido |
+| [27.f) Puerto cerrado](TP2-12-27f-Puerto-cerrado) | el `RST, ACK`, y por qué UDP necesita ICMP |
+| [27.g) Control de flujo](TP2-13-27g-Control-de-flujo) | `rwnd`, ZeroWindow, y por qué no hay que medir con `time` |
+| [27.h) Control de congestión](TP2-14-27h-Control-de-congestion) | `cwnd`, Fast Retransmit vs RTO, y el contraste con UDP |
+
+**Cierre**
+
+| | |
+|---|---|
+| [Los errores que cometimos](TP2-15-Errores-y-trampas) | cinco fallas reales y las trampas de Wireshark |
+| [Preguntas de coloquio](TP2-16-Preguntas-de-coloquio) | lo que pueden preguntar, con la respuesta corta |
 
 ---
 

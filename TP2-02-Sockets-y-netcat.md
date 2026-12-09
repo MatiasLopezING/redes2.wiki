@@ -123,4 +123,4 @@ flujo en un sentido; con `echo`, los dos.
 
 ---
 
-[← Flujo y congestión](TP2-04-Flujo-y-congestion) · [Volver al inicio](Home)
+[← Conceptos base](TP2-01-Conceptos-base) · [Siguiente: 26.a Programas UDP →](TP2-03-26a-Programas-UDP)
